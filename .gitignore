@@ -1,0 +1,58 @@
+# Виртуальные окружения
+venv/
+env/
+.venv/
+.env/
+
+# Кэши Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Файлы дистрибутивов и артефакты сборки
+dist/
+build/
+*.egg-info/
+*.egg
+
+# Файлы байт‑кода
+*.pyc
+*.pyo
+
+# Файлы покрытия и тестирования
+.coverage
+.coverage.*
+.pytest_cache/
+htmlcov/
+
+# Файлы IDE и редакторов
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Локальные конфигурационные файлы
+*.local
+*.cfg
+*.ini
+
+# Логи и временные файлы
+*.log
+*.tmp
+*.temp
+
+# Файлы операционной системы
+.DS_Store
+Thumbs.db
+
+# Базы данных (если не нужны в репозитории)
+*.db
+*.sqlite3
+
+# Виртуальные среды Conda
+conda-meta/
+pkgs/
+
+# Jupyter Notebook
+.ipynb_checkpoints

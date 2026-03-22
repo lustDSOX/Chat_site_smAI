@@ -1,0 +1,88 @@
+{
+    "greeting": {
+        "text": "Привет! 👋 Я помощник магазина MayDog.\nПомогу подобрать нож, ножницы или машинку для груминга.\n\nС чего начнём?",
+        "buttons": ["🔪 Нож A5", "✂️ Ножницы", "⚙️ Машинка"]
+    },
+
+    "operator": {
+        "ask_phone": "Хорошо, соединяю с оператором!\nПожалуйста, оставьте ваш номер телефона 📞",
+        "invalid_phone": "Не похоже на номер телефона 🤔 Попробуйте ещё раз.\nПример: +7 900 123-45-67",
+        "success": "Спасибо! 📞 Оператор свяжется с вами на номер {phone} в ближайшее время 🙌"
+    },
+
+    "fallback": "Не совсем понял вопрос 🙁 Выберите категорию или напишите подробнее",
+
+    "operator_trigger_keywords": ["оператор", "человек", "менеджер"],
+
+    "quick_buttons": [
+        { "label": "🔪 Нож A5",  "value": "нужен нож для A5" },
+        { "label": "✂️ Ножницы", "value": "нужны ножницы" },
+        { "label": "⚙️ Машинка", "value": "выбрать машинку" }
+    ],
+
+    "intents": {
+        "knife": {
+            "keywords": ["нож", "ножи", "a5", "а5", "лезви"],
+            "steps": [
+                {
+                    "id": "machine_model",
+                    "question": "Отлично! Подскажите, какая у вас машинка?",
+                    "buttons": ["Andis A5", "Oster A5", "Другая"]
+                },
+                {
+                    "id": "zone",
+                    "question": "Какую зону стрижёте?",
+                    "buttons": ["Всё тело", "Лапы/морда", "Санитарная"]
+                }
+            ],
+            "results": {
+                "Andis A5_Всё тело":   { "text": "Рекомендуем нож #10 (универсальный)", "url": "https://mayday.com/product/knife-10" },
+                "Andis A5_Лапы/морда": { "text": "Рекомендуем нож #15 (короткий срез)", "url": "https://mayday.com/product/knife-15" },
+                "default":             { "text": "Рекомендуем нож #7F — подходит для большинства машинок", "url": "https://mayday.com/product/knife-7f" }
+            }
+        },
+
+        "scissors": {
+            "keywords": ["ножниц", "прямые", "филировочные", "изогнутые"],
+            "steps": [
+                {
+                    "id": "scissors_type",
+                    "question": "Какой тип ножниц вас интересует?",
+                    "buttons": ["Прямые", "Филировочные", "Изогнутые"]
+                }
+            ],
+            "results": {
+                "Прямые":       { "text": "Прямые 7\" — наш хит продаж", "url": "https://mayday.com/product/scissors-straight" },
+                "Филировочные": { "text": "Филировочные с 28 зубьями", "url": "https://mayday.com/product/scissors-filo" },
+                "default":      { "text": "Посмотрите весь каталог ножниц", "url": "https://mayday.com/catalog/scissors" }
+            }
+        },
+
+        "machine": {
+            "keywords": ["машинк", "клипер", "триммер"],
+            "steps": [
+                {
+                    "id": "animal",
+                    "question": "Для какого животного?",
+                    "buttons": ["Собака", "Кошка"]
+                },
+                {
+                    "id": "coat",
+                    "question": "Тип шерсти?",
+                    "buttons": ["Короткая/жёсткая", "Длинная/мягкая"]
+                }
+            ],
+            "results": {
+                "default": { "text": "Рекомендуем Andis AGC Super 2-Speed", "url": "https://mayday.com/product/andis-agc" }
+            }
+        },
+
+        "delivery": {
+            "keywords": ["доставк", "сколько", "когда", "привез", "оплат"],
+            "steps": [],
+            "results": {
+                "default": { "text": "Доставка по Москве — 1-2 дня, по России — 3-7 дней. Бесплатно от 3000₽", "url": "https://mayday.com/delivery" }
+            }
+        }
+    }
+}
