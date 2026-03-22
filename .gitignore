@@ -4,6 +4,8 @@ env/
 .venv/
 .env/
 **/*env*/
+*.env
+
 
 # Кэши Python
 __pycache__/
