@@ -3,6 +3,7 @@ venv/
 env/
 .venv/
 .env/
+**/*env*/
 
 # Кэши Python
 __pycache__/
